@@ -1,0 +1,669 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ============================================================
+     36 · අසමානතා හදමු — ඇද දමා < / > ලකුණ යොදන අභ්‍යාසය
+     ============================================================ */
+  .ttl { font-size: 24px; line-height: 1.2; text-align: left; }
+  .sub {
+    margin-top: 1px;
+    font-size: 12.5px;
+    line-height: 1.2;
+    letter-spacing: 1.6px;
+    text-align: left;
+  }
+  .intro {
+    margin-top: 4px;
+    font-size: 14px;
+    line-height: 1.3;
+    color: var(--ink-soft);
+  }
+
+  .arena {
+    display: flex;
+    gap: 8px;
+    margin-top: 7px;
+  }
+  .panel {
+    flex: 0 0 104px;
+    width: 104px;
+    padding: 6px;
+    border-radius: 13px;
+    box-shadow: 0 3px 9px rgba(30, 80, 80, .06);
+  }
+  .lp {
+    background: linear-gradient(180deg, #fdfffe, #f4fbf8);
+    border: 1px solid #d9eee7;
+  }
+  .rp {
+    background: linear-gradient(180deg, #fdfeff, #f5f9fe);
+    border: 1px solid #dbe6f2;
+  }
+  .ph {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 22px;
+    padding: 0 2px;
+    font-size: 11.5px;
+    font-weight: bold;
+    white-space: nowrap;
+  }
+  .lp .ph { color: #0d6d74; }
+  .rp .ph { color: #2f6fa8; }
+  .ph b {
+    font-family: Verdana, sans-serif;
+    font-size: 10.5px;
+    padding: 1px 6px;
+    border-radius: 999px;
+  }
+  .lp .ph b { background: #e8f6f1; color: #0d8a64; }
+  .rp .ph b { background: #eaf1fa; color: #2f6fa8; }
+
+  .chips {
+    display: grid;
+    grid-template-columns: repeat(2, 44px);
+    grid-auto-rows: 44px;
+    align-content: start;
+    gap: 4px;
+    justify-content: center;
+    min-height: 236px;
+    margin-top: 3px;
+  }
+  .chip {
+    width: 44px;
+    height: 44px;
+    border-radius: 9px;
+    border: 1px solid #cfe3dc;
+    background: #ffffff;
+    font-family: Verdana, sans-serif;
+    font-size: 14.5px;
+    font-weight: bold;
+    color: #0d6d74;
+    cursor: grab;
+    box-shadow: 0 1px 2px rgba(30, 80, 80, .07);
+    transition: transform .12s ease, box-shadow .12s ease;
+    -webkit-tap-highlight-color: transparent;
+    touch-action: none;
+    user-select: none;
+  }
+  .chip.neg { color: #2f6fa8; border-color: #d5e3f2; }
+  .chip.zero { color: #7d8e94; border-color: #e2e9ec; }
+  .chip:active { cursor: grabbing; }
+  .chip.sel {
+    outline: 3px solid #ffcf3f;
+    outline-offset: 1px;
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(180, 140, 20, .2);
+  }
+  .chip.gone { visibility: hidden; }
+  .chip.dragging { opacity: .3; }
+  .chip.drag {
+    position: fixed;
+    left: 0;
+    top: 0;
+    z-index: 9999;
+    pointer-events: none;
+    transform: translate(-50%, -50%) scale(1.07);
+    box-shadow: 0 10px 22px rgba(20, 60, 60, .28);
+    opacity: .98;
+  }
+
+  .mid {
+    flex: 1;
+    min-width: 0;
+    padding: 6px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #fffdf6, #fffaf0);
+    border: 1px solid #f0e2bd;
+    box-shadow: 0 3px 9px rgba(120, 90, 20, .07);
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+  }
+  .mlabel { font-size: 11.5px; font-weight: bold; color: #8a7634; }
+  .syms { display: flex; gap: 10px; }
+  .sym {
+    width: 46px;
+    height: 32px;
+    border-radius: 9px;
+    border: 1px solid #e5c46a;
+    background: #fffdf3;
+    color: #8a6410;
+    font-family: Verdana, sans-serif;
+    font-size: 20px;
+    font-weight: bold;
+    line-height: 1;
+    cursor: pointer;
+  }
+  .sym:active { transform: translateY(1px); }
+  .sym.on { background: #0d6d74; border-color: #0d6d74; color: #ffffff; }
+
+  .tpl { display: flex; gap: 7px; align-items: center; }
+  .slot {
+    width: 40px;
+    height: 44px;
+    border-radius: 9px;
+    border: 2px dashed #cfd9d6;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Verdana, sans-serif;
+    font-size: 14.5px;
+    font-weight: bold;
+    color: var(--ink);
+  }
+  .slot.filled {
+    border-style: solid;
+    border-color: #0d6d74;
+    background: #f2fbf7;
+    color: #0d6d74;
+  }
+  .slot.sslot { font-size: 22px; color: #b6c3c7; border-color: #e6d6a8; background: #fffdf6; }
+  .slot.sslot.filled { border-color: #0d8a64; background: #f2fbf7; color: #0d8a64; }
+  .slot.hover { border-color: #0d8a64; background: #eafaf3; }
+  .tpl.goodflash .slot { border-color: #0d8a64; background: #e4f9ee; }
+  .tpl.badflash { animation: shake .4s ease; }
+  @keyframes shake {
+    0%, 100% { transform: none; }
+    25% { transform: translateX(-6px); }
+    75% { transform: translateX(6px); }
+  }
+  .mmsg {
+    height: 30px;
+    font-size: 11.5px;
+    line-height: 1.3;
+    text-align: center;
+    color: var(--muted);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .mmsg.good { color: #0d8a64; font-weight: bold; }
+  .mmsg.bad { color: #cf3d5a; font-weight: bold; }
+
+  .status {
+    margin-top: 7px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+  }
+  .st {
+    padding: 3px 12px;
+    border-radius: 999px;
+    font-size: 12px;
+    font-weight: bold;
+    line-height: 1.4;
+  }
+  .st.ok { background: #e8f7f1; color: #0d8a64; }
+  .st.no { background: #fdecef; color: #cf3d5a; }
+  .st b { font-family: Verdana, sans-serif; font-size: 13px; }
+
+  .note36 {
+    margin-top: 7px;
+    padding: 7px 11px 8px;
+    border-radius: 11px;
+    background: var(--mint);
+    border: 1px solid var(--mint-line);
+    font-size: 13.5px;
+    line-height: 1.35;
+    color: var(--ink-soft);
+  }
+  .note36 b { color: var(--teal); }
+
+  .win {
+    position: fixed;
+    inset: 0;
+    z-index: 9998;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    background: rgba(250, 253, 252, .9);
+    overflow: hidden;
+  }
+  .win.show { display: flex; }
+  .wcard {
+    position: relative;
+    z-index: 2;
+    width: 300px;
+    padding: 16px 18px 16px;
+    border-radius: 18px;
+    background: #ffffff;
+    border: 1px solid #ffe08a;
+    box-shadow: 0 16px 36px rgba(20, 60, 60, .18);
+    text-align: center;
+  }
+  .wt { margin-top: 2px; font-size: 25px; font-weight: bold; color: #0d6d74; }
+  .wp { margin-top: 3px; font-size: 13.5px; line-height: 1.4; color: var(--ink-soft); }
+  .wbtn {
+    margin-top: 12px;
+    height: 34px;
+    padding: 0 22px;
+    border: 0;
+    border-radius: 10px;
+    background: #0d6d74;
+    color: #ffffff;
+    font-family: inherit;
+    font-size: 13px;
+    font-weight: bold;
+    cursor: pointer;
+  }
+  .wbtn:active { transform: translateY(1px); }
+  #confetti { position: absolute; inset: 0; }
+  #confetti i {
+    position: absolute;
+    top: -24px;
+    display: block;
+    border-radius: 2px;
+    animation: fall 2.2s linear infinite;
+  }
+  @keyframes fall {
+    0% { transform: translateY(0) rotate(0deg); }
+    100% { transform: translateY(580px) rotate(540deg); }
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h2 class="ttl">අසමානතා හදමු</h2>
+    <div class="sub">MAKE INEQUALITIES</div>
+    <p class="intro">වම් කොටුවෙන් හා දකුණු කොටුවෙන් සංඛ්‍යා ඇදලා මැදට දමන්න. ඉන්පසු &lt; හෝ &gt; තෝරන්න.</p>
+
+    <div class="arena">
+      <div class="panel lp">
+        <div class="ph"><span>වම්</span><b id="cL">10</b></div>
+        <div class="chips" id="chipsL"></div>
+      </div>
+
+      <div class="mid">
+        <div class="mlabel">ලකුණ තෝරන්න</div>
+        <div class="syms">
+          <button type="button" class="sym" data-s="&lt;">&lt;</button>
+          <button type="button" class="sym" data-s="&gt;">&gt;</button>
+        </div>
+        <div class="tpl" id="tpl">
+          <div class="slot" id="slotL" data-side="L"><span class="sv"></span></div>
+          <div class="slot sslot" id="slotS">?</div>
+          <div class="slot" id="slotR" data-side="R"><span class="sv"></span></div>
+        </div>
+        <div class="mmsg" id="mmsg">සංඛ්‍යා දෙක දමන්න.</div>
+      </div>
+
+      <div class="panel rp">
+        <div class="ph"><span>දකුණු</span><b id="cR">10</b></div>
+        <div class="chips" id="chipsR"></div>
+      </div>
+    </div>
+
+    <div class="status">
+      <span class="st ok">හරි <b id="okn">0</b> / 10</span>
+      <span class="st no">වැරදි <b id="non">0</b></span>
+    </div>
+
+    <div class="note36">සංඛ්‍යා දෙක <b>සමාන</b> නම් &lt; හෝ &gt; යොදන්න බෑ. හරි අසමානතා 10ක් හැදුවම කොටු දෙකම හිස් වේ — එතකොට <b>ජයග්‍රහණය!</b></div>
+
+    <div class="win" id="win">
+      <div id="confetti"></div>
+      <div class="wcard">
+        <svg width="104" height="104" viewBox="0 0 104 104" aria-hidden="true">
+          <path d="M30 20 H74 V44 C74 62 63 73 52 73 C41 73 30 62 30 44 Z" fill="#ffcf3f" stroke="#e0a800" stroke-width="2"/>
+          <rect x="26" y="15" width="52" height="9" rx="4.5" fill="#ffd964" stroke="#e0a800" stroke-width="2"/>
+          <path d="M30 27 C16 27 14 48 30 51" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+          <path d="M74 27 C88 27 90 48 74 51" fill="none" stroke="#e0a800" stroke-width="4" stroke-linecap="round"/>
+          <rect x="47" y="73" width="10" height="9" fill="#e0a800"/>
+          <rect x="36" y="82" width="32" height="7" rx="3.5" fill="#ffcf3f" stroke="#e0a800" stroke-width="2"/>
+          <rect x="30" y="89" width="44" height="7" rx="3.5" fill="#ffd964" stroke="#e0a800" stroke-width="2"/>
+          <path d="M44 32 l4 8 9 1 -7 6 2 9 -8 -4 -8 4 2 -9 -7 -6 9 -1 Z" fill="#fff8dc" opacity=".85"/>
+        </svg>
+        <div class="wt">සුබ පැතුම්!</div>
+        <div class="wp">හරි අසමානතා 10ම හැදුවා! කොටු දෙකේ සංඛ්‍යා සියල්ලම ඉවරයි.</div>
+        <button type="button" class="wbtn" id="again">නැවත</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  var TOTAL = 10;
+  var VALS = [-18, -12, -7, -3, 0, 4, 9, 13, 17, 20];
+  var leftVals = VALS.slice();
+  var rightVals = [9, -3, 17, -18, 4, 20, -12, 0, 13, -7];
+
+  (function () {
+    var chipsL = document.getElementById('chipsL');
+    var chipsR = document.getElementById('chipsR');
+    var slotL = document.getElementById('slotL');
+    var slotR = document.getElementById('slotR');
+    var slotS = document.getElementById('slotS');
+    var tpl = document.getElementById('tpl');
+    var mmsg = document.getElementById('mmsg');
+    var okn = document.getElementById('okn');
+    var non = document.getElementById('non');
+    var cL = document.getElementById('cL');
+    var cR = document.getElementById('cR');
+    var win = document.getElementById('win');
+    var confettiBox = document.getElementById('confetti');
+    var symBtns = [].slice.call(document.querySelectorAll('.sym'));
+
+    var slots = { L: slotL, R: slotR };
+    var held = { L: null, R: null };
+    var symbol = '';
+    var selected = null;
+    var locked = false;
+    var okN = 0, noN = 0;
+    var timer = null;
+
+    var DEF = 'සංඛ්‍යා දෙක දමන්න.';
+
+    function msg(t, cls) {
+      mmsg.textContent = t;
+      mmsg.className = 'mmsg' + (cls ? ' ' + cls : '');
+    }
+
+    function shuffle(a) {
+      for (var i = a.length - 1; i > 0; i--) {
+        var j = Math.floor(Math.random() * (i + 1));
+        var t = a[i]; a[i] = a[j]; a[j] = t;
+      }
+      return a;
+    }
+
+    function makeChip(v, side) {
+      var b = document.createElement('button');
+      b.type = 'button';
+      b.className = 'chip ' + (v < 0 ? 'neg' : (v > 0 ? 'pos' : 'zero'));
+      b.dataset.val = v;
+      b.dataset.side = side;
+      b.textContent = v;
+      b.setAttribute('aria-label', 'සංඛ්‍යාව ' + v);
+      return b;
+    }
+
+    function buildPools() {
+      chipsL.innerHTML = '';
+      chipsR.innerHTML = '';
+      leftVals.forEach(function (v) { chipsL.appendChild(makeChip(v, 'L')); });
+      rightVals.forEach(function (v) { chipsR.appendChild(makeChip(v, 'R')); });
+      syncCounts();
+    }
+
+    function syncCounts() {
+      cL.textContent = chipsL.querySelectorAll('.chip:not(.gone)').length;
+      cR.textContent = chipsR.querySelectorAll('.chip:not(.gone)').length;
+    }
+
+    function setSymbol(s) {
+      symbol = s || '';
+      slotS.textContent = symbol || '?';
+      slotS.classList.toggle('filled', !!symbol);
+      symBtns.forEach(function (b) {
+        b.classList.toggle('on', b.dataset.s === symbol);
+      });
+    }
+
+    function hint() {
+      if (held.L && held.R) msg('දැන් < හෝ > තෝරන්න.');
+      else if (held.L) msg('දකුණු කොටුවෙන් සංඛ්‍යාවක් දමන්න.');
+      else if (held.R) msg('වම් කොටුවෙන් සංඛ්‍යාවක් දමන්න.');
+      else msg(DEF);
+    }
+
+    function returnOne(side) {
+      var h = held[side];
+      if (!h) return;
+      h.chip.classList.remove('gone');
+      held[side] = null;
+      slots[side].classList.remove('filled', 'hover');
+      slots[side].querySelector('.sv').textContent = '';
+      syncCounts();
+    }
+
+    function clearTray() {
+      returnOne('L');
+      returnOne('R');
+      setSymbol('');
+    }
+
+    function place(chip, side) {
+      if (locked || !chip) return;
+      var chipSide = chip.dataset.side;
+      if (chipSide !== side) {
+        msg('මේ සංඛ්‍යාව ' + (chipSide === 'L' ? 'වම්' : 'දකුණු') + ' කොටුවට යොදන්න.', 'bad');
+        return;
+      }
+      if (held[side]) returnOne(side);
+      if (selected === chip) selected = null;
+      chip.classList.remove('sel');
+      held[side] = { chip: chip, val: +chip.dataset.val };
+      chip.classList.add('gone');
+      slots[side].classList.add('filled');
+      slots[side].querySelector('.sv').textContent = chip.textContent;
+      syncCounts();
+      hint();
+      if (held.L && held.R && symbol) evaluate();
+    }
+
+    function evaluate() {
+      var a = held.L.val, b = held.R.val;
+      var s = symbol;
+      if (a === b) {
+        wrong('සංඛ්‍යා දෙක සමානයි! වෙනත් සංඛ්‍යා තෝරන්න.', false);
+        return;
+      }
+      var ok = (s === '<') ? (a < b) : (a > b);
+      if (ok) success(a, s, b);
+      else wrong('වැරදියි! සංඛ්‍යා ආපසු ගියා.', true);
+    }
+
+    function success(a, s, b) {
+      locked = true;
+      tpl.classList.add('goodflash');
+      msg('හරි! ' + a + ' ' + s + ' ' + b, 'good');
+      okN++;
+      okn.textContent = okN;
+      timer = setTimeout(function () {
+        held.L.chip.remove();
+        held.R.chip.remove();
+        held = { L: null, R: null };
+        slots.L.classList.remove('filled', 'goodflash');
+        slots.R.classList.remove('filled');
+        slotL.querySelector('.sv').textContent = '';
+        slotR.querySelector('.sv').textContent = '';
+        setSymbol('');
+        tpl.classList.remove('goodflash');
+        syncCounts();
+        locked = false;
+        if (okN >= TOTAL) {
+          showWin();
+        } else {
+          msg('හරි! තවත් එකක් හදන්න.', 'good');
+        }
+      }, 850);
+    }
+
+    function wrong(text, count) {
+      locked = true;
+      tpl.classList.add('badflash');
+      msg(text, 'bad');
+      if (count) { noN++; non.textContent = noN; }
+      timer = setTimeout(function () {
+        returnOne('L');
+        returnOne('R');
+        setSymbol('');
+        tpl.classList.remove('badflash');
+        locked = false;
+      }, 1000);
+    }
+
+    function showWin() {
+      locked = true;
+      win.classList.add('show');
+      makeConfetti();
+    }
+
+    function makeConfetti() {
+      confettiBox.innerHTML = '';
+      var colors = ['#ffcf3f', '#0d8a64', '#e0457b', '#2f6fa8', '#f2913c'];
+      for (var i = 0; i < 36; i++) {
+        var p = document.createElement('i');
+        p.style.left = (2 + Math.random() * 96) + '%';
+        p.style.background = colors[i % colors.length];
+        p.style.animationDelay = (Math.random() * 1.6) + 's';
+        p.style.animationDuration = (1.7 + Math.random() * 1.2) + 's';
+        var w = 6 + Math.random() * 5;
+        p.style.width = w + 'px';
+        p.style.height = (w * 1.4) + 'px';
+        confettiBox.appendChild(p);
+      }
+    }
+
+    function resetAll() {
+      if (timer) clearTimeout(timer);
+      win.classList.remove('show');
+      confettiBox.innerHTML = '';
+      locked = false;
+      selected = null;
+      symbol = '';
+      held = { L: null, R: null };
+      okN = 0; noN = 0;
+      okn.textContent = '0';
+      non.textContent = '0';
+      leftVals = shuffle(VALS.slice());
+      rightVals = shuffle(VALS.slice());
+      if (leftVals.join() === rightVals.join()) {
+        var t = rightVals[0]; rightVals[0] = rightVals[1]; rightVals[1] = t;
+      }
+      slotL.classList.remove('filled', 'hover');
+      slotR.classList.remove('filled', 'hover');
+      slotL.querySelector('.sv').textContent = '';
+      slotR.querySelector('.sv').textContent = '';
+      tpl.classList.remove('goodflash', 'badflash');
+      setSymbol('');
+      buildPools();
+      msg(DEF);
+    }
+
+    /* ---------- drag ---------- */
+    var dragChip = null, dragGhost = null, startX = 0, startY = 0, didMove = false;
+
+    function overSlot(el, x, y) {
+      var r = el.getBoundingClientRect();
+      return x >= r.left - 8 && x <= r.right + 8 && y >= r.top - 8 && y <= r.bottom + 8;
+    }
+
+    function slotAt(x, y) {
+      if (overSlot(slotL, x, y)) return 'L';
+      if (overSlot(slotR, x, y)) return 'R';
+      return null;
+    }
+
+    function onDown(e) {
+      if (locked) return;
+      var chip = e.target.closest ? e.target.closest('.chip') : null;
+      if (!chip || chip.classList.contains('gone')) return;
+      e.preventDefault();
+      dragChip = chip;
+      startX = e.clientX;
+      startY = e.clientY;
+      didMove = false;
+      document.addEventListener('pointermove', onMove);
+      document.addEventListener('pointerup', onUp);
+      document.addEventListener('pointercancel', onUp);
+    }
+
+    function onMove(e) {
+      if (!dragChip) return;
+      if (!didMove && Math.abs(e.clientX - startX) + Math.abs(e.clientY - startY) < 6) return;
+      if (!didMove) {
+        didMove = true;
+        dragGhost = dragChip.cloneNode(true);
+        dragGhost.classList.remove('sel', 'gone');
+        dragGhost.classList.add('drag');
+        document.body.appendChild(dragGhost);
+        dragChip.classList.add('dragging');
+      }
+      dragGhost.style.left = e.clientX + 'px';
+      dragGhost.style.top = e.clientY + 'px';
+      var over = slotAt(e.clientX, e.clientY);
+      slotL.classList.toggle('hover', over === 'L' && dragChip.dataset.side === 'L');
+      slotR.classList.toggle('hover', over === 'R' && dragChip.dataset.side === 'R');
+    }
+
+    function onUp(e) {
+      document.removeEventListener('pointermove', onMove);
+      document.removeEventListener('pointerup', onUp);
+      document.removeEventListener('pointercancel', onUp);
+      if (!dragChip) return;
+      var chip = dragChip;
+      dragChip = null;
+      if (dragGhost) { dragGhost.remove(); dragGhost = null; }
+      chip.classList.remove('dragging');
+      slotL.classList.remove('hover');
+      slotR.classList.remove('hover');
+
+      if (didMove) {
+        var side = slotAt(e.clientX, e.clientY);
+        if (side) place(chip, side);
+        else if (selected === chip) { chip.classList.remove('sel'); selected = null; }
+      } else {
+        if (selected === chip) {
+          chip.classList.remove('sel');
+          selected = null;
+          msg(DEF);
+        } else {
+          if (selected) selected.classList.remove('sel');
+          selected = chip;
+          chip.classList.add('sel');
+          msg((chip.dataset.side === 'L' ? 'වම්' : 'දකුණු') + ' කොටුවට ක්ලික් කරන්න.');
+        }
+      }
+    }
+
+    function onSlotClick(side) {
+      if (locked) return;
+      if (held[side]) {
+        returnOne(side);
+        setSymbol('');
+        msg(DEF);
+        return;
+      }
+      if (!selected) { msg('කොටුවකින් සංඛ්‍යාවක් තෝරන්න.'); return; }
+      if (selected.dataset.side !== side) {
+        msg('වෙනත් පැත්තේ සංඛ්‍යාවක් තෝරා ඇත.', 'bad');
+        return;
+      }
+      place(selected, side);
+    }
+
+    chipsL.addEventListener('pointerdown', onDown);
+    chipsR.addEventListener('pointerdown', onDown);
+    slotL.addEventListener('click', function () { onSlotClick('L'); });
+    slotR.addEventListener('click', function () { onSlotClick('R'); });
+
+    symBtns.forEach(function (b) {
+      b.addEventListener('click', function () {
+        if (locked) return;
+        setSymbol(b.dataset.s);
+        if (held.L && held.R) evaluate();
+        else hint();
+      });
+    });
+
+    document.getElementById('again').addEventListener('click', resetAll);
+
+    buildPools();
+    setSymbol('');
+    msg(DEF);
+  })();
+</script>
+</body>
+</html>

@@ -1,0 +1,572 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ============================================================
+     12 · ගොවිපළේ ගණිතය — එකතු කිරීම හා ගුණ කිරීම
+     ============================================================ */
+  .ttl { font-size: 24px; }
+  .topic {
+    margin-top: 1px;
+    font-size: 16.5px;
+    line-height: 1.25;
+    color: var(--teal);
+    font-weight: bold;
+  }
+  .sub {
+    margin-top: 1px;
+    font-size: 14px;
+    line-height: 1.2;
+    letter-spacing: .5px;
+    text-transform: none;
+  }
+  .intro {
+    margin-top: 6px;
+    font-size: 15.5px;
+    line-height: 1.32;
+    color: var(--ink-soft);
+  }
+  .intro b { color: var(--teal); }
+
+  /* ---------- වියදම් ලඟුව ---------- */
+  .ledger {
+    margin-top: 6px;
+    padding: 4px 10px 5px;
+    border-radius: 13px;
+    background: linear-gradient(180deg, #fffdf5, #fff9ee);
+    border: 1px solid #ecd9b5;
+    box-shadow: 0 3px 9px rgba(120, 80, 30, .10), inset 0 0 0 3px #fff;
+  }
+  .lh {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    padding: 0 4px 3px;
+    border-bottom: 1px dashed #e2cfae;
+    font-size: 14px;
+    font-weight: bold;
+    color: #a08b68;
+  }
+  .lh span:last-child { font-family: Verdana, sans-serif; letter-spacing: .2px; }
+
+  .lr {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    width: 100%;
+    height: 34px;
+    padding: 0 3px;
+    border: 0;
+    border-bottom: 1px solid #f3e9d6;
+    background: transparent;
+    font-family: inherit;
+    text-align: left;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+    transition: background .15s ease;
+  }
+  .lr:last-of-type { border-bottom: 0; }
+  .lr:hover, .lr:focus-visible { background: #fff4dd; border-radius: 8px; outline: none; }
+  .lr .it {
+    flex: 1;
+    min-width: 0;
+    font-size: 15.5px;
+    line-height: 1.2;
+    color: var(--ink);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  .lr .it i {
+    font-style: normal;
+    font-size: 14px;
+    color: #a4967c;
+    margin-left: 3px;
+  }
+  .lr .am {
+    flex: 0 0 auto;
+    min-width: 74px;
+    height: 24px;
+    padding: 0 7px;
+    border-radius: 7px;
+    border: 1px dashed #e3d2b1;
+    background: #fdf8ec;
+    font-family: Verdana, sans-serif;
+    font-size: 14.5px;
+    font-weight: bold;
+    line-height: 22px;
+    text-align: right;
+    color: #c9b795;
+    white-space: nowrap;
+  }
+  .lr.done .am {
+    border: 1px solid #bfe6d6;
+    background: #eafaf3;
+    color: var(--green);
+  }
+  .lr.flash { animation: rowfill .45s ease; }
+  @keyframes rowfill {
+    0%   { background: #d8f6e8; }
+    100% { background: transparent; }
+  }
+
+  /* ---------- එකතුව බටනය ---------- */
+  .slot { position: relative; height: 47px; margin-top: 7px; flex: 0 0 auto; }
+  .totalBtn {
+    position: absolute;
+    inset: 3px 0;
+    width: 100%;
+    border: 0;
+    border-radius: 11px;
+    background: linear-gradient(140deg, #13a675, #0c7c5a);
+    color: #fff;
+    font-family: inherit;
+    font-size: 17px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13, 128, 94, .28), inset 0 1px 0 rgba(255, 255, 255, .35);
+    opacity: 0;
+    transform: translateY(8px) scale(.98);
+    pointer-events: none;
+    transition: opacity .3s ease, transform .3s ease;
+  }
+  .totalBtn.show { opacity: 1; transform: none; pointer-events: auto; }
+  .totalBtn:active { transform: scale(.99); }
+  .totalBtn.two {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 1px;
+    line-height: 1.15;
+  }
+  .totalBtn .tl { font-size: 14px; font-weight: normal; opacity: .9; }
+  .totalBtn .tp { font-size: 16.5px; font-weight: bold; }
+
+  /* ---------- ගණනය කරන ඇලට් කවුළුව ---------- */
+  .calc-card { width: 362px; padding: 12px 16px 14px; }
+  .ctitle {
+    margin-top: 7px;
+    font-size: 19px;
+    line-height: 1.25;
+    color: var(--teal);
+    font-weight: bold;
+  }
+  .cnote {
+    margin-top: 1px;
+    font-size: 14.5px;
+    line-height: 1.3;
+    color: var(--muted);
+  }
+  .clines { margin-top: 7px; }
+  .cl {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 3px 2px;
+    border-bottom: 1px dotted #e3e9e6;
+    font-size: 15.5px;
+    line-height: 1.3;
+  }
+  .cl:last-child { border-bottom: 0; }
+  .cl .ce { color: var(--ink-soft); }
+  .cl .ce i { font-style: normal; color: #a4967c; font-size: 14.5px; }
+  .cl .ce b {
+    font-family: Verdana, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: .2px;
+    white-space: nowrap;
+  }
+  .cl .cv {
+    flex: 0 0 auto;
+    font-family: Verdana, sans-serif;
+    font-size: 15px;
+    font-weight: bold;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .cl.sub {
+    margin-top: 2px;
+    padding: 4px 8px;
+    border: 0;
+    border-radius: 8px;
+    background: var(--mint);
+    font-weight: bold;
+  }
+  .cl.sub .ce { color: var(--green); }
+  .cl.sub .cv { color: var(--green); }
+
+  .ctotal {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    margin-top: 8px;
+    padding: 7px 11px 8px;
+    border-radius: 10px;
+    background: #eefaf4;
+    border: 1px solid #d3eee2;
+  }
+  .ctotal span { font-size: 15px; color: var(--green); font-weight: bold; }
+  .ctotal b {
+    font-family: Verdana, sans-serif;
+    font-size: 19px;
+    color: var(--green);
+    letter-spacing: .3px;
+  }
+  .okBtn {
+    width: 100%;
+    height: 40px;
+    margin-top: 9px;
+    border: 0;
+    border-radius: 10px;
+    background: linear-gradient(140deg, #13a675, #0c7c5a);
+    color: #fff;
+    font-family: inherit;
+    font-size: 16.5px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(13, 128, 94, .25), inset 0 1px 0 rgba(255, 255, 255, .3);
+  }
+  .okBtn:active { transform: scale(.995); }
+
+  /* මුළු එකතුවේ තීරුව */
+  .sum .srow {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 2.5px 2px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--ink-soft);
+  }
+  .sum .srow b {
+    font-family: Verdana, sans-serif;
+    font-size: 15px;
+    color: var(--ink);
+    letter-spacing: .2px;
+  }
+  .sum .sline {
+    height: 0;
+    margin: 5px 0 3px;
+    border-top: 2px solid #cddbd6;
+  }
+  .sum .srow.tot {
+    padding: 3px 8px 4px;
+    border-radius: 8px;
+    background: #eefaf4;
+  }
+  .sum .srow.tot span { font-size: 15.5px; font-weight: bold; color: var(--green); }
+  .sum .srow.tot b { font-size: 19px; color: var(--green); }
+
+  /* හතර දෙනාට බෙදීම */
+  .friends {
+    display: flex;
+    justify-content: space-between;
+    gap: 4px;
+    margin-top: 9px;
+  }
+  .fr { flex: 1; display: flex; flex-direction: column; align-items: center; gap: 3px; }
+  .fa {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    background: var(--a);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, .14);
+  }
+  .fr i {
+    font-style: normal;
+    font-size: 14px;
+    line-height: 1.2;
+    color: var(--ink-soft);
+  }
+  .dwrap {
+    margin-top: 9px;
+    padding: 9px 10px 10px;
+    border-radius: 12px;
+    background: #f0faf5;
+    border: 1px solid #d3eee2;
+    text-align: center;
+  }
+  .deq {
+    font-family: Verdana, sans-serif;
+    font-size: 19px;
+    font-weight: bold;
+    letter-spacing: .3px;
+    color: var(--teal);
+    white-space: nowrap;
+  }
+  .dans {
+    margin-top: 2px;
+    font-size: 15px;
+    color: var(--ink-soft);
+  }
+  .dans b {
+    font-family: Verdana, sans-serif;
+    font-size: 16px;
+    color: var(--green);
+  }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h2 class="ttl">ගොවිපළේ ගණිතය</h2>
+    <div class="topic">එකතු කිරීම හා ගුණ කිරීම</div>
+    <div class="sub">Addition and multiplication</div>
+
+    <p class="intro"><b>සුනිල්, නිමල්, සරත් හා අමල්</b> එකතු වී එළවළු ගොවිපළක් පටන් ගත්තා. ඔවුන් ලියා තැබූ වියදම් වගුව මෙන්න.</p>
+
+    <div class="ledger">
+      <div class="lh"><span>අයිතමය</span><span>මුදල (රු.)</span></div>
+
+      <button class="lr" data-i="0">
+        <span class="it">බිම සකස් කිරීම <i>දින 2</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="1">
+        <span class="it">කම්කරු වැටුප <i>4 ක් · දින 2</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="2">
+        <span class="it">බීජ පැකැට් <i>වර්ග 5</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="3">
+        <span class="it">පොහොර පැකැට් <i>12</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="4">
+        <span class="it">උදළු ගෑම <i>මිනිසුන් 2</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="5">
+        <span class="it">කෘමි තෙල් <i>බෝතල් 2</i></span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="6">
+        <span class="it">වතුර · කරාම ආදිය</span>
+        <span class="am">—</span>
+      </button>
+      <button class="lr" data-i="7">
+        <span class="it">වෙනත්</span>
+        <span class="am">—</span>
+      </button>
+    </div>
+
+    <div class="slot">
+      <button class="totalBtn" id="totalBtn">එකතුව බලන්න</button>
+    </div>
+
+    <div class="alert" id="ov">
+      <div class="alert-card calc-card">
+        <div class="alert-top">
+          <span class="alert-badge" id="ovBadge">වියදම 1 / 8</span>
+          <button class="alert-x" id="ovX" title="වහන්න">✕</button>
+        </div>
+        <div class="ctitle" id="ovTitle"></div>
+        <div class="cnote" id="ovNote"></div>
+        <div class="clines" id="ovLines"></div>
+        <div class="ctotal" id="ovTotal"><span>මුදල</span><b id="ovAmt"></b></div>
+        <button class="okBtn" id="ovOk">මුදල වගුවට දමන්න</button>
+      </div>
+    </div>
+  </div>
+
+<script>
+  /* ============================================================
+     වියදම් දත්ත — වචන හෝ සංඛ්‍යා වෙනස් කරන්නේ මෙතනින්
+     it   : අයිතමයේ නම
+     note : කුඩා විස්තරය
+     lines: ගණනයේ පේළි  { l: නම, e: ගණනය, v: පිළිතුර }
+     amt  : ලඟුවට යන මුදල
+     ============================================================ */
+  var ITEMS = [
+    /* 1 */ { it:'බිම සකස් කිරීම', note:'දිනකට රු. 24 000 · දින 2ක්',
+              lines:[{ e:'24 000 × 2', v:48000 }], amt:48000 },
+    /* 2 */ { it:'කම්කරු වැටුප', note:'මිනිසුන් 4 දෙනෙක් · දින 2ක් · දිනකට රු. 3 000',
+              lines:[{ e:'3 000 × 4', v:12000 }, { e:'12 000 × 2', v:24000 }], amt:24000 },
+    /* 3 */ { it:'බීජ පැකැට්', note:'වර්ග 5ක් · එකින් එක ගුණ කර එකතු කරමු',
+              sub:'බීජ එකතුව',
+              lines:[{ l:'බටු', e:'220 × 4', v:880 },
+                     { l:'කැරට්', e:'300 × 3', v:900 },
+                     { l:'බෝංචි', e:'400 × 5', v:2000 },
+                     { l:'මිරිස්', e:'150 × 3', v:450 },
+                     { l:'රාබු', e:'100 × 4', v:400 }], amt:4630 },
+    /* 4 */ { it:'පොහොර පැකැට්', note:'පැකැට් 12ක් · එකක් රු. 320',
+              lines:[{ e:'320 × 12', v:3840 }], amt:3840 },
+    /* 5 */ { it:'උදළු ගෑම', note:'මිනිසුන් 2ක් · එක් අයෙකුට රු. 3 000',
+              lines:[{ e:'3 000 × 2', v:6000 }], amt:6000 },
+    /* 6 */ { it:'කෘමි තෙල්', note:'බෝතල් 2ක් · එකක් රු. 1 550',
+              lines:[{ e:'1 550 × 2', v:3100 }], amt:3100 },
+    /* 7 */ { it:'වතුර · කරාම ආදිය', note:'',
+              lines:[{ l:'ලැයිස්තු මුදල', v:2300 }], amt:2300 },
+    /* 8 */ { it:'වෙනත්', note:'',
+              lines:[{ l:'ලැයිස්තු මුදල', v:3450 }], amt:3450 }
+  ];
+
+  var TOTAL = ITEMS.reduce(function (s, x) { return s + x.amt; }, 0);
+  var SHARE = TOTAL / 4;
+  var FRIENDS = ['සුනිල්', 'නිමල්', 'සරත්', 'අමල්'];
+  var FCOLORS = ['#4b9be8', '#9c6ce5', '#ff9250', '#0d8a64'];
+  var rows = document.querySelectorAll('.lr');
+  var ov = document.getElementById('ov');
+  var ovBadge = document.getElementById('ovBadge');
+  var ovTitle = document.getElementById('ovTitle');
+  var ovNote = document.getElementById('ovNote');
+  var ovLines = document.getElementById('ovLines');
+  var ovTotal = document.getElementById('ovTotal');
+  var ovAmt = document.getElementById('ovAmt');
+  var ovOk = document.getElementById('ovOk');
+  var totalBtn = document.getElementById('totalBtn');
+  var mode = 'item', cur = 0, done = [], totalSeen = false, divided = false, audioCtx = null;
+
+  function nb(s) { return String(s).replace(/ /g, '\u00a0'); }
+  function fmt(n) { return nb(String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ' ')); }
+  function pad(s) { return nb(s); }
+
+  function pop(freq, vol) {
+    try {
+      audioCtx = audioCtx || new (window.AudioContext || window.webkitAudioContext)();
+      var o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'sine';
+      o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(freq * 1.5, audioCtx.currentTime + .12);
+      g.gain.setValueAtTime(vol, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(.001, audioCtx.currentTime + .22);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + .24);
+    } catch (e) {}
+  }
+
+  function lineHTML(l) {
+    var left, right;
+    if (l.e) {
+      left = (l.l ? '<i>' + l.l + '</i> ' : '') + '<b>' + pad(l.e) + '</b>';
+      right = '= ' + fmt(l.v);
+    } else {
+      left = '<i>' + l.l + '</i>';
+      right = fmt(l.v);
+    }
+    return '<div class="cl"><span class="ce">' + left + '</span><span class="cv">' + right + '</span></div>';
+  }
+
+  function openItem(i) {
+    mode = 'item'; cur = i;
+    var it = ITEMS[i], h = '';
+    ovBadge.textContent = 'වියදම ' + (i + 1) + ' / ' + ITEMS.length;
+    ovTitle.textContent = it.it;
+    ovNote.textContent = it.note || '';
+    ovNote.style.display = it.note ? '' : 'none';
+    for (var k = 0; k < it.lines.length; k++) h += lineHTML(it.lines[k]);
+    if (it.sub) {
+      h += '<div class="cl sub"><span class="ce">' + it.sub + '</span>' +
+           '<span class="cv">' + fmt(it.amt) + '</span></div>';
+    }
+    ovLines.innerHTML = h;
+    ovTotal.style.display = it.sub ? 'none' : '';
+    ovAmt.textContent = 'රු. ' + fmt(it.amt);
+    ovOk.textContent = 'මුදල වගුවට දමන්න';
+    ov.classList.add('on');
+    pop(620, .12);
+  }
+
+  function openTotal() {
+    mode = 'total'; cur = -1;
+    var h = '<div class="sum">';
+    for (var k = 0; k < ITEMS.length; k++) {
+      h += '<div class="srow"><span>' + ITEMS[k].it + '</span><b>' + fmt(ITEMS[k].amt) + '</b></div>';
+    }
+    h += '<div class="sline"></div>' +
+         '<div class="srow tot"><span>එකතුව</span><b>' + fmt(TOTAL) + '</b></div></div>';
+    ovBadge.textContent = 'එකතුව';
+    ovTitle.textContent = 'මුළු වියදම';
+    ovNote.textContent = 'වියදම් සියල්ල එකතු කරමු';
+    ovLines.innerHTML = h;
+    ovTotal.style.display = 'none';
+    ovOk.textContent = 'හතර දෙනාට බෙදන්න';
+    ov.classList.add('on');
+    pop(760, .13);
+  }
+
+  function openDivide() {
+    mode = 'divide'; cur = -1;
+    var h = '<div class="friends">';
+    for (var k = 0; k < FRIENDS.length; k++) {
+      h += '<div class="fr"><span class="fa" style="--a:' + FCOLORS[k] + '">' +
+           '<svg viewBox="0 0 32 32" width="22" height="22">' +
+           '<circle cx="16" cy="12" r="6" fill="#fff"/>' +
+           '<path d="M4 32c0-7 5.4-11 12-11s12 4 12 11z" fill="#fff"/></svg>' +
+           '</span><i>' + FRIENDS[k] + '</i></div>';
+    }
+    h += '</div>' +
+         '<div class="dwrap"><div class="deq">' + fmt(TOTAL) + ' ÷ 4 = ' + fmt(SHARE) + '</div>' +
+         '<div class="dans">එක් අයෙකුට රු. <b>' + fmt(SHARE) + '</b></div></div>';
+    ovBadge.textContent = 'බෙදීම';
+    ovTitle.textContent = 'හතර දෙනාට බෙදමු';
+    ovNote.textContent = 'මුළු වියදම සමාන කොටස් 4කට';
+    ovLines.innerHTML = h;
+    ovTotal.style.display = 'none';
+    ovOk.textContent = 'හරි';
+    ov.classList.add('on');
+    pop(700, .13);
+  }
+
+  function closeOv() {
+    if (!ov.classList.contains('on')) return;
+    ov.classList.remove('on');
+
+    if (mode === 'item' && cur >= 0 && !done[cur]) {
+      done[cur] = true;
+      var row = rows[cur];
+      row.classList.add('done', 'flash');
+      row.querySelector('.am').textContent = fmt(ITEMS[cur].amt);
+      setTimeout(function () { row.classList.remove('flash'); }, 500);
+      update();
+    }
+    if (mode === 'total' && !totalSeen) {
+      totalSeen = true;
+      totalBtn.textContent = 'මුළු වියදම රු. ' + fmt(TOTAL);
+    }
+    if (mode === 'divide' && !divided) {
+      divided = true;
+      totalBtn.classList.add('two');
+      totalBtn.innerHTML = '<span class="tl">මුළු වියදම රු. ' + fmt(TOTAL) + '</span>' +
+                           '<span class="tp">එක් අයෙකුට රු. ' + fmt(SHARE) + '</span>';
+    }
+  }
+
+  function update() {
+    var n = 0;
+    for (var k = 0; k < done.length; k++) if (done[k]) n++;
+    if (n === ITEMS.length) {
+      totalBtn.classList.add('show');
+      pop(880, .14);
+    }
+  }
+
+  for (var i = 0; i < rows.length; i++) {
+    rows[i].addEventListener('click', function () {
+      openItem(parseInt(this.getAttribute('data-i'), 10));
+    });
+  }
+  totalBtn.addEventListener('click', function () {
+    if (divided) openDivide(); else openTotal();
+  });
+  ovOk.addEventListener('click', function () {
+    if (mode === 'total') openDivide(); else closeOv();
+  });
+  document.getElementById('ovX').addEventListener('click', closeOv);
+  ov.addEventListener('click', function (e) { if (e.target === ov) closeOv(); });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') closeOv(); });
+</script>
+</body>
+</html>

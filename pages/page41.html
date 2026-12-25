@@ -1,0 +1,218 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* මෙම පිටුවට පමණක් අවශ්‍ය කුඩා සැකසුම් */
+  .fig {
+    margin-top: 10px;
+    padding: 6px 10px 8px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #d5eee6;
+    box-shadow: 0 3px 9px rgba(30, 80, 80, .06);
+  }
+  .fig svg { display: block; margin: 0 auto; }
+  .fig .def {
+    margin-top: 4px;
+    padding-top: 6px;
+    border-top: 1px dashed #d5eee6;
+  }
+  .fig .def p {
+    position: relative;
+    padding-left: 15px;
+    font-size: 15px;
+    line-height: 1.42;
+    color: #45606a;
+  }
+  .fig .def p + p { margin-top: 2px; }
+  .fig .def p::before {
+    content: "";
+    position: absolute;
+    left: 2px;
+    top: 7px;
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background: #ffcf3f;
+  }
+  .fig .def p:nth-child(2)::before { background: #7fd0c6; }
+  .fig .def p:nth-child(3)::before { background: #f7a1be; }
+  .fig .def b { color: #e0457b; }
+
+  .kinds {
+    flex: 1 1 auto;
+    min-height: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 8px;
+  }
+  .kind {
+    flex: 1 1 0;
+    display: flex;
+    align-items: center;
+    gap: 11px;
+    min-height: 0;
+    padding: 6px 12px 6px 10px;
+    border-radius: 13px;
+  }
+  .kind.dyn {
+    background: linear-gradient(150deg, #f2fbf7, #e6f6ef);
+    border: 1px solid #d5eee6;
+  }
+  .kind.sta {
+    background: linear-gradient(150deg, #fffdf3, #fdf5dc);
+    border: 1px solid #f3e6b6;
+  }
+  .kind .ic2 {
+    flex: 0 0 62px;
+    height: 62px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: 0 2px 6px rgba(30, 80, 80, .09);
+  }
+  .kind .tx2 { flex: 1; min-width: 0; }
+  .kind .tx2 h3 {
+    font-size: 15.5px;
+    line-height: 1.3;
+    font-weight: bold;
+  }
+  .kind.dyn .tx2 h3 { color: #0d8a64; }
+  .kind.sta .tx2 h3 { color: #b57c06; }
+  .kind .tx2 h3 span {
+    font-family: Georgia, serif;
+    font-size: 13px;
+    font-weight: normal;
+    color: #8b9ba0;
+    letter-spacing: .5px;
+  }
+  .kind .tx2 p {
+    margin-top: 2px;
+    font-size: 14.5px;
+    line-height: 1.4;
+    color: #45606a;
+  }
+  .kind .tx2 p b { color: #33454c; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <h2 class="ttl">කෝණයක කොටස්</h2>
+  <div class="sub">PARTS OF AN ANGLE</div>
+
+  <!-- රූප සටහන + රූපයට පහළින් විස්තරය -->
+  <div class="fig">
+    <svg width="340" height="160" viewBox="0 0 340 160">
+      <!-- බාහු දෙක -->
+      <line x1="96" y1="126" x2="322" y2="126"
+            stroke="#33454c" stroke-width="4" stroke-linecap="round"/>
+      <line x1="96" y1="126" x2="190" y2="22"
+            stroke="#33454c" stroke-width="4" stroke-linecap="round"/>
+
+      <!-- කෝණය පෙන්වන රතු චාපය -->
+      <path d="M 130 126 A 34 34 0 0 0 118.8 100.7"
+            fill="none" stroke="#e0454a" stroke-width="2.8" stroke-linecap="round"/>
+
+      <!-- ශීර්ෂය -->
+      <circle cx="96" cy="126" r="5.4" fill="#0d6d74"/>
+      <circle cx="96" cy="126" r="2.1" fill="#fff"/>
+      <line x1="96" y1="134" x2="96" y2="143"
+            stroke="#0d6d74" stroke-width="1.4" stroke-dasharray="3 3"/>
+
+      <!-- ලේබල -->
+      <text x="236" y="116" font-size="15" font-weight="bold" fill="#0d6d74"
+            font-family="Iskoola Pota, Nirmala UI, sans-serif" text-anchor="middle">බාහුව</text>
+      <text x="172" y="86" font-size="15" font-weight="bold" fill="#0d6d74"
+            font-family="Iskoola Pota, Nirmala UI, sans-serif" text-anchor="middle">බාහුව</text>
+      <text x="96" y="158" font-size="15" font-weight="bold" fill="#0d6d74"
+            font-family="Iskoola Pota, Nirmala UI, sans-serif" text-anchor="middle">ශීර්ෂය</text>
+    </svg>
+
+    <div class="def">
+      <p>කෝණයක් සෑදෙන්නේ සරල රේඛා ඛණ්ඩ දෙකක කෙළවර එකට සම්බන්ධ වීමෙනි.</p>
+      <p>එම සරල රේඛා ඛණ්ඩ දෙක <b>බාහු</b> (arms) ලෙස හැඳින්වේ.</p>
+      <p>ඒවා හමුවන ලක්ෂ්‍යය කෝණයේ <b>ශීර්ෂය</b> (vertex) යි.</p>
+    </div>
+  </div>
+
+  <!-- ගතික හා ස්ථිතික කෝණ -->
+  <div class="kinds">
+    <div class="kind dyn">
+      <div class="ic2">
+        <svg width="62" height="62" viewBox="0 0 62 62">
+          <line x1="12" y1="48" x2="54" y2="48"
+                stroke="#0d6d74" stroke-width="4" stroke-linecap="round"/>
+          <g id="darm">
+            <line x1="12" y1="48" x2="52" y2="48"
+                  stroke="#0d6d74" stroke-width="4" stroke-linecap="round"/>
+          </g>
+          <path id="darc" d="" fill="none" stroke="#e0454a"
+                stroke-width="2.6" stroke-linecap="round"/>
+          <circle cx="12" cy="48" r="3.4" fill="#0d6d74"/>
+        </svg>
+      </div>
+      <div class="tx2">
+        <h3>ගතික කෝණ <span>DYNAMIC</span></h3>
+        <p>බාහුව කැරකීමෙන් (<b>භ්‍රමණයෙන්</b>) කෝණය වෙනස් වේ.</p>
+      </div>
+    </div>
+
+    <div class="kind sta">
+      <div class="ic2">
+        <svg width="62" height="62" viewBox="0 0 62 62">
+          <!-- මේසයක මුල්ල -->
+          <rect x="9" y="20" width="46" height="7" rx="2"
+                fill="#e2b573" stroke="#b57c3d" stroke-width="1.4"/>
+          <rect x="15" y="27" width="6" height="30" rx="1.5"
+                fill="#d9a86c" stroke="#b57c3d" stroke-width="1.2"/>
+          <rect x="43" y="27" width="6" height="30" rx="1.5"
+                fill="#d9a86c" stroke="#b57c3d" stroke-width="1.2"/>
+          <!-- සෘජු කෝණ ලකුණ -->
+          <path d="M 21 33 H 28 V 26"
+                fill="none" stroke="#b57c06" stroke-width="2" stroke-linecap="round"
+                stroke-linejoin="round"/>
+        </svg>
+      </div>
+      <div class="tx2">
+        <h3>ස්ථිතික කෝණ <span>STATIC</span></h3>
+        <p>බිත්තියේ මුල්ල, මේසයේ මුල්ල, ලෑල්ලේ මුල්ල වැනි <b>නොවෙනස් වන</b> කෝණ.</p>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  /* ගතික කෝණයේ බාහුව සෙමින් කැරකෙයි, රතු චාපයද වෙනස් වේ */
+  var arm = document.getElementById('darm'),
+      arc = document.getElementById('darc');
+  var VX = 12, VY = 48, LEN = 40, RR = 16;
+  var A1 = 30, A2 = 72, PER = 5200, t0 = Date.now();
+
+  setInterval(function () {
+    var e = (Date.now() - t0) % PER;
+    var k = e < PER / 2 ? e / (PER / 2) : 1 - (e - PER / 2) / (PER / 2);
+    k = k * k * (3 - 2 * k);
+    var a = A1 + (A2 - A1) * k;                    // අංශක
+    var x = VX + LEN * Math.cos(a * Math.PI / 180);
+    var y = VY - LEN * Math.sin(a * Math.PI / 180);
+    arm.setAttribute('transform', 'rotate(' + (-a).toFixed(2) + ' ' + VX + ' ' + VY + ')');
+
+    var r2 = a * Math.PI / 180;
+    var x2 = VX + RR * Math.cos(r2), y2 = VY - RR * Math.sin(r2);
+    arc.setAttribute('d', 'M ' + (VX + RR) + ' ' + VY +
+      ' A ' + RR + ' ' + RR + ' 0 0 0 ' + x2.toFixed(2) + ' ' + y2.toFixed(2));
+  }, 33);
+})();
+</script>
+</body>
+</html>

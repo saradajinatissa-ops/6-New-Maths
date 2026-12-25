@@ -1,0 +1,420 @@
+<!DOCTYPE html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<meta name="viewport" content="width=420, initial-scale=1">
+<title>ඔත්තේ හා ඉරට්ටේ සංඛ්‍යා</title>
+<link rel="stylesheet" href="common.css">
+<style>
+  /* ============================================================
+     97 · ඔත්තේ හා ඉරට්ටේ සංඛ්‍යා
+     (යුගල ඩොට් · අග ඉලක්කම · අනුක්‍රම)
+     ============================================================ */
+  .ttl { flex: none; font-size: 25px; line-height: 1.1; white-space: nowrap; }
+  .sub { flex: none; margin-top: 2px; font-size: 13px; letter-spacing: 1.8px; }
+
+  /* ---------- අර්ථ දැක්වීම ---------- */
+  .def {
+    flex: none;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fffdf4;
+    border: 1px solid #f2e6bd;
+    box-shadow: 0 4px 10px rgba(120, 100, 40, .05);
+    display: flex;
+    align-items: flex-start;
+    gap: 6px;
+    font-size: 13px;
+    line-height: 1.35;
+    color: #6f6650;
+  }
+  .def .dot { flex: none; width: 7px; height: 7px; margin-top: 7px; border-radius: 50%; background: #f6c945; }
+  .def b { color: #8a5b00; }
+
+  /* ---------- ඩොට් වේදිකාව ---------- */
+  .demo {
+    flex: none;
+    margin-top: 6px;
+    padding: 6px 10px 7px;
+    border-radius: 14px;
+    background: #fff;
+    border: 1px solid #e4eef0;
+    box-shadow: 0 5px 12px rgba(30, 80, 80, .07);
+  }
+  .dh { display: flex; align-items: center; gap: 7px; min-height: 21px; }
+  .dh .badge {
+    flex: none;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    background: #4b9be8;
+    color: #fff;
+    font-family: Verdana, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .dh .dt2 { font-size: 13.5px; font-weight: bold; color: var(--teal); }
+  .dh .tap { margin-left: auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+  .chips { display: flex; gap: 5px; margin-top: 4px; }
+  .chip {
+    flex: 1;
+    height: 26px;
+    padding: 0;
+    border-radius: 7px;
+    border: 1px solid #e2ebe9;
+    background: #fbfdfc;
+    font-family: Verdana, sans-serif;
+    font-size: 12.5px;
+    font-weight: bold;
+    color: #6f7f7c;
+    cursor: pointer;
+  }
+  .chip.on {
+    background: #e8f3fd;
+    border-color: #9dc8f0;
+    color: #1f5d9c;
+    box-shadow: 0 0 0 2px rgba(75, 155, 232, .15);
+  }
+
+  .pairs {
+    height: 58px;
+    margin-top: 2px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 7px;
+  }
+  .pr {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 3px 5px;
+    border-radius: 9px;
+    background: #f2fbf7;
+    border: 1px solid #d5eee6;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity .2s ease, transform .25s ease;
+  }
+  .pr.on { opacity: 1; transform: none; }
+  .dt {
+    width: 18px;
+    height: 18px;
+    border-radius: 50%;
+    background: radial-gradient(circle at 35% 30%, #8fc4f5, #4b9be8 65%, #2f7fd0);
+    transform: scale(.2);
+    transition: transform .3s cubic-bezier(.2, 1.5, .4, 1);
+  }
+  .pr.on .dt, .lw.on .dt { transform: scale(1); }
+  .lw {
+    display: inline-flex;
+    align-items: center;
+    gap: 5px;
+    margin-left: 3px;
+    padding: 3px 7px;
+    border-radius: 9px;
+    background: #fff8de;
+    border: 1px dashed #e8a020;
+    opacity: 0;
+    transform: translateY(3px);
+    transition: opacity .2s ease, transform .25s ease;
+  }
+  .lw.on { opacity: 1; transform: none; }
+  .lw .dt.lone {
+    background: radial-gradient(circle at 35% 30%, #ffd98a, #e8a020 65%, #c17f0a);
+  }
+  .lw em {
+    font-style: normal;
+    font-size: 11px;
+    font-weight: bold;
+    color: #b97908;
+  }
+
+  .dcap {
+    height: 22px;
+    text-align: center;
+    font-size: 14px;
+    font-weight: bold;
+    color: #3f5c5f;
+    line-height: 1.4;
+  }
+  .dcap b { font-family: Verdana, sans-serif; }
+  .dcap .e { color: #0d8a64; }
+  .dcap .o { color: #b97908; }
+
+  /* ---------- රීති කාඩ් ---------- */
+  .rsec {
+    flex: none;
+    margin-top: 5px;
+    padding: 6px 10px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e4eef0;
+    box-shadow: 0 4px 10px rgba(30, 80, 80, .05);
+  }
+  .rsec.o { border-color: #f4e2bf; background: #fffdf8; }
+  .rsec.e { border-color: #d5eee6; background: #fbfefc; }
+  .rh { display: flex; align-items: center; gap: 6px; }
+  .rbadge {
+    flex: none;
+    height: 20px;
+    padding: 0 8px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    font-size: 11.5px;
+    font-weight: bold;
+    color: #fff;
+  }
+  .rsec.o .rbadge { background: #e8a020; }
+  .rsec.e .rbadge { background: #0d8a64; }
+  .rt { font-size: 13px; line-height: 1.3; color: #4f6462; }
+  .rt b { font-family: Verdana, sans-serif; color: #8a5b00; }
+  .rsec.e .rt b { color: #0d6d74; }
+
+  .seq { display: flex; gap: 4px; margin-top: 4px; }
+  .sq {
+    flex: 1;
+    height: 22px;
+    border-radius: 6px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Verdana, sans-serif;
+    font-size: 11.5px;
+    font-weight: bold;
+  }
+  .rsec.o .sq { background: #fff8de; border: 1px solid #f2d27a; color: #8a5b00; }
+  .rsec.e .sq { background: #effaf4; border: 1px solid #b9e7d4; color: #0d8a64; }
+
+  /* ---------- උදාහරණ ---------- */
+  .xcard {
+    flex: none;
+    margin-top: 5px;
+    padding: 6px 10px 7px;
+    border-radius: 12px;
+    background: #fff;
+    border: 1px solid #e4eef0;
+    box-shadow: 0 4px 10px rgba(30, 80, 80, .05);
+  }
+  .xh { display: flex; align-items: center; gap: 6px; }
+  .xh .badge {
+    flex: none;
+    height: 20px;
+    padding: 0 7px;
+    border-radius: 10px;
+    display: inline-flex;
+    align-items: center;
+    background: #9c6ce5;
+    color: #fff;
+    font-family: Verdana, sans-serif;
+    font-size: 11px;
+    font-weight: bold;
+  }
+  .xh .xt { font-size: 13.5px; font-weight: bold; color: var(--teal); }
+  .exs { display: flex; gap: 6px; margin-top: 4px; }
+  .exb {
+    flex: 1;
+    height: 38px;
+    border-radius: 10px;
+    border: 1px solid #e2ebe9;
+    background: #fbfdfc;
+    font-family: Verdana, sans-serif;
+    font-size: 18px;
+    font-weight: bold;
+    color: #2c4c53;
+    cursor: pointer;
+  }
+  .exb.on {
+    background: #fffdf4;
+    border-color: #f2d27a;
+    box-shadow: 0 0 0 2px rgba(246, 201, 69, .22);
+  }
+  .last {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 24px;
+    height: 24px;
+    margin-left: 2px;
+    border-radius: 50%;
+    background: #f3f8f7;
+    border: 1px solid #dfeae8;
+    transition: background .15s ease, border-color .15s ease, box-shadow .15s ease;
+  }
+  .exb.on .last {
+    background: #fff3c9;
+    border-color: #e8a020;
+    box-shadow: 0 0 0 2px rgba(232, 160, 32, .3);
+  }
+  .xcap {
+    height: 20px;
+    margin-top: 2px;
+    text-align: center;
+    font-size: 13.5px;
+    font-weight: bold;
+    color: #4f6462;
+    line-height: 1.4;
+  }
+  .xcap b { font-family: Verdana, sans-serif; }
+  .xcap .e { color: #0d8a64; }
+  .xcap .o { color: #b97908; }
+</style>
+</head>
+<body>
+<div class="sheet">
+
+  <div class="ttl">ඔත්තේ හා ඉරට්ටේ සංඛ්‍යා</div>
+  <div class="sub">ODD &amp; EVEN NUMBERS</div>
+
+  <div class="def">
+    <span class="dot"></span>
+    <span>සංඛ්‍යා <b>යුගල වශයෙන්</b> තැබිය හැකි නම් <b>ඉරට්ටේ</b>; එකක් ඉතිරි වුණොත් <b>ඔත්තේ</b>.</span>
+  </div>
+
+  <div class="demo">
+    <div class="dh">
+      <span class="badge"></span>
+      <span class="dt2">යුගල වශයෙන් තියමු</span>
+      <span class="tap">අංකයක් මත ක්ලික් කරන්න</span>
+    </div>
+    <div class="chips" id="chips"></div>
+    <div class="pairs" id="pairs"></div>
+    <div class="dcap" id="dcap"></div>
+  </div>
+
+  <div class="rsec o">
+    <div class="rh">
+      <span class="rbadge">ඔත්තේ</span>
+      <span class="rt">අග ඉලක්කම <b>1, 3, 5, 7, 9</b> නම් එම සංඛ්‍යාව ඔත්තේ.</span>
+    </div>
+    <div class="seq" id="oddseq"></div>
+  </div>
+
+  <div class="rsec e">
+    <div class="rh">
+      <span class="rbadge">ඉරට්ටේ</span>
+      <span class="rt">අග ඉලක්කම <b>0, 2, 4, 6, 8</b> නම් එම සංඛ්‍යාව ඉරට්ටේ.</span>
+    </div>
+    <div class="seq" id="evenseq"></div>
+  </div>
+
+  <div class="xcard">
+    <div class="xh"><span class="badge">උදා</span><span class="xt">අග ඉලක්කම බලමු</span></div>
+    <div class="exs" id="exs"></div>
+    <div class="xcap" id="xcap"></div>
+  </div>
+
+</div>
+
+<script>
+(function () {
+  var chipsEl = document.getElementById('chips');
+  var pairsEl = document.getElementById('pairs');
+  var capEl = document.getElementById('dcap');
+  var token = 0, timers = [];
+  var cur = 7;
+
+  [1,2,3,4,5,6,7,8,9,10].forEach(function (n) {
+    var b = document.createElement('button');
+    b.className = 'chip' + (n === cur ? ' on' : '');
+    b.type = 'button';
+    b.textContent = n;
+    b.addEventListener('click', function () {
+      cur = n;
+      Array.prototype.forEach.call(chipsEl.children, function (c) {
+        c.classList.toggle('on', parseInt(c.textContent, 10) === n);
+      });
+      show(n);
+    });
+    chipsEl.appendChild(b);
+  });
+
+  [1,3,5,7,9,11,13,15].forEach(function (n) {
+    var s = document.createElement('span'); s.className = 'sq'; s.textContent = n;
+    document.getElementById('oddseq').appendChild(s);
+  });
+  [0,2,4,6,8,10,12,14,16].forEach(function (n) {
+    var s = document.createElement('span'); s.className = 'sq'; s.textContent = n;
+    document.getElementById('evenseq').appendChild(s);
+  });
+
+  /* ---------- අග ඉලක්කම් උදාහරණ ---------- */
+  var exsEl = document.getElementById('exs');
+  var xcap = document.getElementById('xcap');
+  var exs = [27, 34, 40];
+  var curEx = 27;
+
+  function exCap(n) {
+    var d = n % 10, odd = d % 2 === 1, cls = odd ? 'o' : 'e';
+    xcap.innerHTML = '<b>' + n + '</b> → අග <b class="' + cls + '">' + d +
+      '</b> → <b class="' + cls + '">' + (odd ? 'ඔත්තේ' : 'ඉරට්ටේ') + '</b>';
+  }
+
+  exs.forEach(function (n) {
+    var b = document.createElement('button');
+    b.className = 'exb' + (n === curEx ? ' on' : '');
+    b.type = 'button';
+    var s = String(n);
+    b.innerHTML = s.slice(0, -1) + '<span class="last">' + s.slice(-1) + '</span>';
+    b.addEventListener('click', function () {
+      curEx = n;
+      Array.prototype.forEach.call(exsEl.children, function (c) {
+        c.classList.toggle('on', c.textContent === String(n));
+      });
+      exCap(n);
+    });
+    exsEl.appendChild(b);
+  });
+  exCap(curEx);
+
+  function show(n) {
+    timers.forEach(clearTimeout); timers = [];
+    var run = ++token;
+    pairsEl.innerHTML = '';
+    capEl.innerHTML = '';
+    var prs = Math.floor(n / 2), lone = n % 2;
+
+    for (var i = 0; i < prs; i++) {
+      var p = document.createElement('span');
+      p.className = 'pr';
+      p.appendChild(document.createElement('i')).className = 'dt';
+      p.appendChild(document.createElement('i')).className = 'dt';
+      pairsEl.appendChild(p);
+      (function (el, k) {
+        timers.push(setTimeout(function () {
+          if (run !== token) return;
+          el.classList.add('on');
+        }, 30 + k * 70));
+      })(p, i);
+    }
+
+    if (lone) {
+      var lw = document.createElement('span');
+      lw.className = 'lw';
+      var d = document.createElement('i'); d.className = 'dt lone'; lw.appendChild(d);
+      var em = document.createElement('em'); em.textContent = 'ඉතිරි 1'; lw.appendChild(em);
+      pairsEl.appendChild(lw);
+      timers.push(setTimeout(function () {
+        if (run !== token) return;
+        lw.classList.add('on');
+      }, 30 + prs * 70 + 60));
+    }
+
+    capEl.innerHTML = '<b>' + n + '</b> = යුගල <b>' + prs + '</b>' +
+      (lone
+        ? ' · ඉතිරි <b class="o">1</b> → <b class="o">ඔත්තේ</b>'
+        : ' · ඉතිරි නැත → <b class="e">ඉරට්ටේ</b>');
+  }
+
+  show(cur);
+})();
+</script>
+</body>
+</html>

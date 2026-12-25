@@ -1,0 +1,303 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+  /* මෙම පිටුවට පමණක් අවශ්‍ය සැකසුම් */
+  .ttl { font-size: 27px; }
+  .sub { font-size: 14px; letter-spacing: 2px; }
+
+  /* ---------- ගොවිපොළ රූ සටහන ---------- */
+  .farm {
+    margin-top: 7px;
+    height: 122px;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: inset 0 0 0 1px rgba(14, 122, 128, .12), 0 3px 8px rgba(30, 80, 80, .10);
+  }
+  .farm svg { display: block; }
+
+  /* ---------- ගොවිපොළේ ගණිතය ---------- */
+  .ways {
+    margin-top: 9px;
+    padding: 7px 10px 8px;
+    border-radius: 13px;
+    background: #fff;
+    box-shadow: inset 0 0 0 1px #e4eee8, 0 3px 8px rgba(30, 80, 80, .07);
+  }
+  .ways-t {
+    margin: 0 2px 3px;
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--green);
+    font-weight: bold;
+  }
+  .w {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    min-height: 32px;
+    padding: 1px 0;
+  }
+  .w + .w { border-top: 1px dashed #e8f0eb; }
+  .wn {
+    flex: 0 0 21px;
+    height: 21px;
+    border-radius: 50%;
+    background: var(--bg);
+    color: var(--c);
+    text-align: center;
+    font-family: Verdana, sans-serif;
+    font-size: 13px;
+    font-weight: bold;
+    line-height: 21px;
+  }
+  .wi {
+    flex: 0 0 27px;
+    height: 27px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 8px;
+    background: var(--bg);
+  }
+  .wt {
+    flex: 1;
+    min-width: 0;
+    font-size: 16.5px;
+    line-height: 1.22;
+    color: var(--ink);
+  }
+
+  /* ---------- පාඩමේ පුහුණුව ---------- */
+  .gain {
+    margin-top: 9px;
+    padding: 6px 11px 7px;
+    border-radius: 12px;
+    background: var(--mint);
+    border: 1px solid var(--mint-line);
+  }
+  .gain-t {
+    font-size: 15px;
+    line-height: 1.25;
+    color: var(--green);
+    font-weight: bold;
+  }
+  .gain p {
+    margin-top: 2px;
+    font-size: 15.5px;
+    line-height: 1.38;
+    color: var(--ink-soft);
+  }
+  .gain b { color: var(--teal); }
+</style>
+</head>
+<body>
+  <div class="sheet">
+    <h2 class="ttl">2. සංඛ්‍යා හා ගණිත කර්ම</h2>
+    <div class="sub">NUMBERS AND MATHEMATICAL OPERATIONS</div>
+
+    <div class="farm">
+      <svg viewBox="0 0 376 122" width="376" height="122" preserveAspectRatio="xMidYMid slice">
+        <defs>
+          <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#cfeeff"/>
+            <stop offset="1" stop-color="#eefaf4"/>
+          </linearGradient>
+          <linearGradient id="field" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0" stop-color="#a9d98f"/>
+            <stop offset="1" stop-color="#7cc46f"/>
+          </linearGradient>
+          <g id="sp">
+            <path d="M0 1v-9" stroke="#2f8f4f" stroke-width="1.5" stroke-linecap="round"/>
+            <path d="M0-4c-4-1-6-4-6-7 3.5 0 6 2.5 6 6z" fill="#2f9d5f"/>
+            <path d="M0-5c4-1 6-4 6-7-3.5 0-6 2.5-6 6z" fill="#43b878"/>
+          </g>
+        </defs>
+
+        <!-- අහස -->
+        <rect width="376" height="122" fill="url(#sky)"/>
+        <circle cx="337" cy="22" r="19" fill="#ffe9a8" opacity=".55"/>
+        <circle cx="337" cy="22" r="12" fill="#ffcf3f"/>
+        <g fill="#fff" opacity=".92">
+          <ellipse cx="66" cy="21" rx="17" ry="8"/>
+          <ellipse cx="81" cy="18" rx="12" ry="7"/>
+          <ellipse cx="52" cy="20" rx="10" ry="6"/>
+          <ellipse cx="170" cy="12" rx="13" ry="6"/>
+          <ellipse cx="182" cy="10" rx="9" ry="5"/>
+        </g>
+
+        <!-- කඳු -->
+        <path d="M0 70 Q45 52 92 68 T190 64 T286 68 T376 58 L376 122 L0 122 Z" fill="#cbe8c6"/>
+        <path d="M0 82 Q70 68 140 80 T280 76 T376 80 L376 122 L0 122 Z" fill="#aedba4"/>
+
+        <!-- දුර ගස් හා පක්ෂීන් -->
+        <g>
+          <path d="M150 78v-9" stroke="#8a6a44" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="150" cy="64" r="7" fill="#7fc09a"/>
+          <circle cx="145" cy="68" r="5" fill="#8ecfa7"/>
+          <circle cx="155" cy="68" r="5" fill="#74b78f"/>
+          <path d="M196 76v-7" stroke="#8a6a44" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="196" cy="66" r="6" fill="#7fc09a"/>
+          <circle cx="192" cy="69" r="4" fill="#8ecfa7"/>
+          <circle cx="200" cy="69" r="4" fill="#74b78f"/>
+          <path d="M232 79v-8" stroke="#8a6a44" stroke-width="2" stroke-linecap="round"/>
+          <circle cx="232" cy="66" r="7" fill="#7fc09a"/>
+          <circle cx="227" cy="70" r="5" fill="#8ecfa7"/>
+          <circle cx="237" cy="70" r="5" fill="#74b78f"/>
+        </g>
+        <g stroke="#5e9b7d" stroke-width="1.6" fill="none" stroke-linecap="round" opacity=".85">
+          <path d="M212 26q4-4 8 0M220 26q4-4 8 0"/>
+          <path d="M252 34q3-3 6 0M258 34q3-3 6 0"/>
+        </g>
+
+        <!-- කුඹුරු පාත්ති -->
+        <rect x="0" y="92" width="376" height="30" fill="url(#field)"/>
+        <path d="M0 94 Q188 86 376 94" stroke="#6fb763" stroke-width="2" fill="none"/>
+        <path d="M0 104 Q188 98 376 104" stroke="#8ccf7d" stroke-width="2" fill="none"/>
+        <path d="M0 114 Q188 109 376 114" stroke="#8ccf7d" stroke-width="2" fill="none"/>
+
+        <!-- නිවසට යන පාර -->
+        <path d="M76 92h13l14 30H64z" fill="#dcb884"/>
+        <path d="M82 92h1.5l6 30h-3zM79 92h1.5L75 122h-3z" stroke="#c9a06c" stroke-width="1.4" fill="none"/>
+
+        <!-- ගොවිපොළ නිවස -->
+        <g transform="translate(46,58)">
+          <ellipse cx="30" cy="38" rx="31" ry="4" fill="#5a9d55" opacity=".35"/>
+          <rect x="8" y="15" width="46" height="22" fill="#fff3d9" stroke="#e2c99a"/>
+          <polygon points="0,17 31,0 62,17" fill="#c9573f"/>
+          <polygon points="0,17 31,0 62,17 62,21 31,4 0,21" fill="#a94230"/>
+          <rect x="28" y="23" width="13" height="14" fill="#8a5a36"/>
+          <circle cx="38" cy="30" r="1.2" fill="#ffd45c"/>
+          <rect x="12" y="20" width="9" height="9" fill="#bfe7ff" stroke="#fff" stroke-width="1.2"/>
+          <path d="M16.5 20v9M12 24.5h9" stroke="#fff" stroke-width="1"/>
+          <rect x="44" y="20" width="9" height="9" fill="#bfe7ff" stroke="#fff" stroke-width="1.2"/>
+          <path d="M48.5 20v9M44 24.5h9" stroke="#fff" stroke-width="1"/>
+        </g>
+
+        <!-- පොල් ගස -->
+        <g transform="translate(300,96)">
+          <path d="M0 0q-5-20 2-36" stroke="#a9743f" stroke-width="5" fill="none" stroke-linecap="round"/>
+          <path d="M2-36q-18-2-24-10 14 2 24 6" fill="#2f9d63"/>
+          <path d="M2-36q18-2 24-10-14 2-24 6" fill="#2f9d63"/>
+          <path d="M2-37q-16-12-16-20 10 6 18 16" fill="#3fb573"/>
+          <path d="M2-37q16-12 16-20-10 6-18 16" fill="#3fb573"/>
+          <path d="M2-38q-2-16 2-22 4 6 2 22" fill="#43b878"/>
+          <circle cx="-4" cy="-31" r="2.6" fill="#7a4a22"/>
+          <circle cx="7" cy="-33" r="2.6" fill="#7a4a22"/>
+        </g>
+
+        <!-- ගොවියා -->
+        <g transform="translate(163,96)">
+          <ellipse cx="0" cy="1" rx="9" ry="2.4" fill="#5a9d55" opacity=".35"/>
+          <path d="M-4 1V-9h8v10" fill="#3f7fbf"/>
+          <path d="M-2 1v5M2 1v5" stroke="#7a5230" stroke-width="2.4" stroke-linecap="round"/>
+          <circle cx="0" cy="-13" r="4.6" fill="#f2c79b"/>
+          <path d="M-8-15h16" stroke="#e9c46a" stroke-width="3" stroke-linecap="round"/>
+          <path d="M-4-15q4-6 8 0" fill="#e9c46a"/>
+        </g>
+
+        <!-- මිරිස් පැළ පේළි -->
+        <use href="#sp" x="20" y="103"/>
+        <use href="#sp" x="52" y="103"/>
+        <use href="#sp" x="116" y="103"/>
+        <use href="#sp" x="204" y="103"/>
+        <use href="#sp" x="236" y="103"/>
+        <use href="#sp" x="268" y="103"/>
+        <use href="#sp" x="348" y="103"/>
+        <use href="#sp" x="36" y="112"/>
+        <use href="#sp" x="68" y="112"/>
+        <use href="#sp" x="100" y="112"/>
+        <use href="#sp" x="132" y="112"/>
+        <use href="#sp" x="220" y="112"/>
+        <use href="#sp" x="252" y="112"/>
+        <use href="#sp" x="284" y="112"/>
+        <use href="#sp" x="364" y="112"/>
+        <use href="#sp" x="20" y="121"/>
+        <use href="#sp" x="52" y="121"/>
+        <use href="#sp" x="116" y="121"/>
+        <use href="#sp" x="204" y="121"/>
+        <use href="#sp" x="236" y="121"/>
+        <use href="#sp" x="268" y="121"/>
+        <use href="#sp" x="348" y="121"/>
+      </svg>
+    </div>
+
+    <div class="ways">
+      <div class="ways-t">ගොවිපොළේ ගණිතය</div>
+
+      <div class="w" style="--c:#0d8a64;--bg:#e7f8f0">
+        <span class="wn">1</span>
+        <span class="wi">
+          <svg viewBox="0 0 26 26" width="21" height="21">
+            <path d="M13 22v-9" stroke="#2f8f4f" stroke-width="2" stroke-linecap="round"/>
+            <path d="M13 15c-6 0-8-5-8-8 5 0 8 3 8 8z" fill="#2f9d5f"/>
+            <path d="M13 13c6 0 8-5 8-8-5 0-8 3-8 8z" fill="#43b878"/>
+            <path d="M6 22h14" stroke="#8a5a36" stroke-width="2" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wt">පේළි හා තීරුවලට මිරිස් පැළ සිටුවීම</span>
+      </div>
+
+      <div class="w" style="--c:#1a6aa8;--bg:#e7f2fc">
+        <span class="wn">2</span>
+        <span class="wi">
+          <svg viewBox="0 0 26 26" width="21" height="21">
+            <path d="M5 6h16v14H5z" fill="#cfe7ff" stroke="#2f8fd8" stroke-width="1.6"/>
+            <path d="M3 10v6M23 10v6" stroke="#1a6aa8" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M5 6h16M5 20h16" stroke="#2f8fd8" stroke-width="1.6"/>
+            <path d="M9 13h8" stroke="#1a6aa8" stroke-width="1.4" stroke-dasharray="2 2"/>
+          </svg>
+        </span>
+        <span class="wt">පාත්තිවල දිග හා පළල</span>
+      </div>
+
+      <div class="w" style="--c:#c0671e;--bg:#fff3e4">
+        <span class="wn">3</span>
+        <span class="wi">
+          <svg viewBox="0 0 26 26" width="21" height="21">
+            <path d="M6 3h11l4 4v16H6z" fill="#fff3d9" stroke="#d99a45" stroke-width="1.6"/>
+            <path d="M17 3v4h4" fill="#f6d79a" stroke="#d99a45" stroke-width="1.4"/>
+            <path d="M9 11h9M9 15h9M9 19h5" stroke="#c0671e" stroke-width="1.5" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wt">වියදම් ලියා එකතු කිරීම</span>
+      </div>
+
+      <div class="w" style="--c:#7b3fbe;--bg:#f2eafd">
+        <span class="wn">4</span>
+        <span class="wi">
+          <svg viewBox="0 0 26 26" width="21" height="21">
+            <path d="M4 9h13l6 4-6 4H4z" fill="#e7d6fb" stroke="#9c6ce5" stroke-width="1.5"/>
+            <circle cx="9" cy="13" r="3.4" fill="#ffcf3f" stroke="#d9a417" stroke-width="1.2"/>
+            <path d="M9 11.5v3" stroke="#a87b00" stroke-width="1.1"/>
+            <path d="M21 13h2" stroke="#7b3fbe" stroke-width="1.6" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wt">ආදායම් බැලීම</span>
+      </div>
+
+      <div class="w" style="--c:#c22e5d;--bg:#fdeaf1">
+        <span class="wn">5</span>
+        <span class="wi">
+          <svg viewBox="0 0 26 26" width="21" height="21">
+            <path d="M3 21h20" stroke="#c22e5d" stroke-width="1.6" stroke-linecap="round"/>
+            <path d="M6 21V12M11 21v-6M16 21v-9" stroke="#f19ab8" stroke-width="3" stroke-linecap="round"/>
+            <path d="M6 9l5-4 4 2 6-5" fill="none" stroke="#c22e5d" stroke-width="1.8" stroke-linecap="round"/>
+            <path d="M17 2h4v4" fill="none" stroke="#c22e5d" stroke-width="1.8" stroke-linecap="round"/>
+          </svg>
+        </span>
+        <span class="wt">ලාභය සොයා අඩු කිරීම</span>
+      </div>
+    </div>
+
+    <div class="gain">
+      <div class="gain-t">මේ පාඩමෙන් ලබන පුහුණුව</div>
+      <p>සංඛ්‍යා <b>එකතු කිරීම</b>, <b>අඩු කිරීම</b>, <b>ගුණ කිරීම</b> හා <b>බෙදීම</b> පිළිබඳ පුහුණුවක් ලැබේ. එදිනෙදා භාවිතයට ද හුරු වේ.</p>
+    </div>
+  </div>
+</body>
+</html>

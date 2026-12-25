@@ -1,0 +1,183 @@
+<!doctype html>
+<html lang="si">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0d8a64">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<title>ගණිතය 6 ශ්‍රේණිය · 1 වාරය</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="icons/icon-180.png">
+<style>
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html,body{height:100%;overflow:hidden;background:linear-gradient(160deg,#cdeefd,#e3f7df 60%,#fff1c9);font-family:"Iskoola Pota","Noto Sans Sinhala",sans-serif}
+#app{position:fixed;inset:0;display:flex;flex-direction:column;padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left)}
+#area{flex:1;min-height:0;min-width:0;position:relative;overflow:hidden}
+#frame{position:absolute;width:420px;height:540px;border-radius:16px;background:#fff;box-shadow:0 0 0 3px #0d8a64,0 8px 22px rgba(0,60,60,.25);overflow:hidden;transform-origin:0 0}
+#frame iframe{display:block;width:420px;height:540px;border:0}
+#frame.in iframe{animation:in .25s ease-out}
+@keyframes in{from{opacity:.2;transform:translateX(var(--dx,14px))}}
+nav{flex:none;display:flex;justify-content:center;gap:5px;padding:7px 4px}
+nav button{flex:1 1 0;max-width:62px;min-width:0;height:48px;border:0;border-radius:13px;background:#fff;color:#0d6d74;font:bold 22px Verdana,sans-serif;box-shadow:0 3px 0 #9fcfc0;cursor:pointer}
+nav button:active{transform:translateY(2px);box-shadow:0 1px 0 #9fcfc0}
+nav button:disabled{opacity:.35}
+nav svg{width:24px;height:24px;vertical-align:middle;fill:currentColor}
+nav #num{flex:1.4 1 0;max-width:80px;background:#ffcf3f;color:#4a3500;box-shadow:0 3px 0 #c99a12;font-size:17px}
+body.side #app{flex-direction:row}
+body.side nav{flex-direction:column;justify-content:center;width:66px;padding:3px 7px}
+body.side nav button,body.side nav #num{flex:1 1 0;width:100%;max-width:none;max-height:50px;height:auto}
+.dlg{position:fixed;inset:0;display:none;align-items:center;justify-content:center;background:rgba(10,45,45,.55);z-index:5;padding:16px}
+.dlg.on{display:flex}
+.card{width:100%;max-width:300px;background:#fff;border-radius:20px;padding:16px;text-align:center;color:#33454c;font-size:18px}
+#out{height:52px;margin:8px 0;border:2px solid #ffcf3f;border-radius:12px;font:bold 28px/48px Verdana,sans-serif;color:#0d6d74}
+.keys{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.keys button,.card>button{height:48px;border:0;border-radius:12px;background:#eef8f5;color:#0d6d74;font:bold 20px Verdana,"Noto Sans Sinhala",sans-serif;cursor:pointer}
+.keys .go{background:#0d8a64;color:#fff}
+.card>button{width:100%;margin-top:8px;font-size:17px}
+#inst{position:fixed;top:calc(6px + env(safe-area-inset-top));right:6px;display:none;z-index:4;border:0;border-radius:999px;padding:8px 14px;background:#e0457b;color:#fff;font:bold 15px "Noto Sans Sinhala",sans-serif;box-shadow:0 3px 8px rgba(0,0,0,.3)}
+</style>
+</head>
+<body>
+<div id="app">
+  <div id="area"><div id="frame"><iframe id="pg" title="පොත් පිටුව"></iframe></div></div>
+  <nav aria-label="පිටු පාලනය">
+    <button id="first" aria-label="මුල් පිටුව"><svg viewBox="0 0 24 24"><path d="M5 5h3v14H5zM20 5v14L9 12z"/></svg></button>
+    <button id="prev" aria-label="පසු පිටුව"><svg viewBox="0 0 24 24"><path d="M17 4v16L5 12z"/></svg></button>
+    <button id="toc" aria-label="පටුන"><svg viewBox="0 0 24 24"><path d="M3 5h3v3H3zm5 0h13v3H8zM3 10.5h3v3H3zm5 0h13v3H8zM3 16h3v3H3zm5 0h13v3H8z"/></svg></button>
+    <button id="num" aria-label="පිටු අංකයට යන්න"></button>
+    <button id="next" aria-label="ඉදිරි පිටුව"><svg viewBox="0 0 24 24"><path d="M7 4v16l12-8z"/></svg></button>
+    <button id="last" aria-label="අවසන් පිටුව"><svg viewBox="0 0 24 24"><path d="M16 5h3v14h-3zM4 5l11 7-11 7z"/></svg></button>
+    <button id="mute" aria-label="ශබ්දය"></button>
+  </nav>
+</div>
+<button id="inst">⬇ ඇප් එක දාගන්න</button>
+<div class="dlg" id="jump"><div class="card">
+  පිටු අංකය ඔබන්න (1 – 110)
+  <div id="out"></div>
+  <div class="keys" id="keys"></div>
+  <button id="close">වසන්න</button>
+</div></div>
+<div class="dlg" id="ios"><div class="card">Safari හි <b>Share</b> බටනය ඔබා<br><b>Add to Home Screen</b> තෝරන්න.<button id="iosx">හරි</button></div></div>
+
+<script>window.SFX_SHELL=true;</script>
+<script src="sfx.js"></script>
+<script>
+(function () {
+  var $ = function (id) { return document.getElementById(id); };
+  var VIEWS = ['cover', 'toc', 'preface'];
+  for (var i = 1; i <= 110; i++) VIEWS.push('page' + i);
+  VIEWS.push('end');
+  var NAMES = { cover: 'මුල', toc: 'පටුන', preface: 'පෙරවදන', end: 'අවසන්' };
+  var cur = 0, pg = $('pg'), frame = $('frame');
+
+  function html(name) {                        /* තනි ගොනු පිටපත සඳහා */
+    var fill = { '/*CSS*/': window.CSS, '/*SFX*/': window.SFXSRC };
+    return window.PAGES[name]
+      .replace(/\/\*(CSS|SFX)\*\//g, function (m) { return fill[m]; })
+      .replace(/@@([\w.-]+)@@/g, function (m, f) { return window.PICS[f]; });
+  }
+  function show(n, sound) {
+    n = Math.max(0, Math.min(VIEWS.length - 1, n));
+    var dir = n < cur ? '-14px' : '14px';
+    cur = n;
+    var name = VIEWS[n];
+    if (window.PAGES) pg.srcdoc = html(name);
+    else pg.contentWindow.location.replace('pages/' + name + '.html');
+    frame.style.setProperty('--dx', dir);
+    frame.classList.remove('in'); void frame.offsetWidth; frame.classList.add('in');
+    $('num').textContent = NAMES[name] || (n - 2);
+    $('num').style.fontSize = NAMES[name] ? '13px' : '19px';
+    $('first').disabled = $('prev').disabled = n === 0;
+    $('next').disabled = $('last').disabled = n === VIEWS.length - 1;
+    try { localStorage.setItem('g6page', name); } catch (e) {}
+    if (sound) SFX.play('turn');
+  }
+  function byPage(p) { show(p === 'toc' ? 1 : p + 2, true); }
+
+  $('first').onclick = function () { show(0, true); };
+  $('prev').onclick = function () { show(cur - 1, true); };
+  $('next').onclick = function () { show(cur + 1, true); };
+  $('last').onclick = function () { show(VIEWS.length - 1, true); };
+  $('toc').onclick = function () { show(1, true); };
+
+  function icon() {
+    var m = SFX.isMuted();
+    $('mute').innerHTML = '<svg viewBox="0 0 24 24"><path d="M3 9h4l6-5v16l-6-5H3z"/>' +
+      (m ? '<path d="M15 9l6 6m0-6l-6 6" stroke="#e0457b" stroke-width="2.6" fill="none"/>'
+         : '<path d="M16 8.5q3 3.5 0 7M19 6q5 6 0 12" stroke="currentColor" stroke-width="2.2" fill="none"/>') + '</svg>';
+  }
+  $('mute').onclick = function () {
+    SFX.setMuted(!SFX.isMuted()); icon(); SFX.play('tap');
+    pg.contentWindow.postMessage({ g6mute: SFX.isMuted() }, '*');
+  };
+  icon();
+
+  /* පිටු අංකයට යාම */
+  var typed = '';
+  ['1','2','3','4','5','6','7','8','9','⌫','0','යන්න'].forEach(function (k) {
+    var b = document.createElement('button');
+    b.textContent = k;
+    if (k === 'යන්න') b.className = 'go';
+    b.onclick = function () {
+      SFX.play('tap');
+      if (k === '⌫') typed = typed.slice(0, -1);
+      else if (k === 'යන්න') {
+        if (+typed >= 1 && +typed <= 110) { $('jump').className = 'dlg'; byPage(+typed); }
+        return;
+      } else if (+(typed + k) >= 1 && +(typed + k) <= 110) typed += k;
+      $('out').textContent = typed;
+    };
+    $('keys').appendChild(b);
+  });
+  $('num').onclick = function () { typed = ''; $('out').textContent = ''; $('jump').className = 'dlg on'; SFX.play('tap'); };
+  $('close').onclick = function () { $('jump').className = 'dlg'; };
+
+  window.addEventListener('message', function (e) {
+    if (e.source === pg.contentWindow && e.data && e.data.g6go !== undefined) byPage(e.data.g6go);
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'ArrowLeft') show(cur - 1, true);
+    if (e.key === 'ArrowRight') show(cur + 1, true);
+  });
+
+  /* තිරයට ගැළපීම */
+  var lastW = 0;
+  function fit() {
+    var typing = false;
+    try { typing = pg.contentDocument.activeElement.tagName === 'INPUT'; } catch (e) {}
+    if (typing && innerWidth === lastW) return;   /* යතුරු පුවරුව මතු වූ විට පිටුව නොහැකිළේ */
+    lastW = innerWidth;
+    document.body.classList.toggle('side', innerWidth > innerHeight);
+    var a = $('area'), W = a.clientWidth, H = a.clientHeight;
+    var s = Math.min((W - 8) / 420, (H - 8) / 540);
+    frame.style.transform = 'scale(' + s + ')';
+    frame.style.left = (W - 420 * s) / 2 + 'px';
+    frame.style.top = (H - 540 * s) / 2 + 'px';
+  }
+  addEventListener('resize', fit);
+  addEventListener('load', fit);
+  fit();
+
+  var start = 0;
+  try { start = Math.max(0, VIEWS.indexOf(localStorage.getItem('g6page'))); } catch (e) {}
+  show(start, false);
+
+  /* PWA */
+  if (!window.PAGES && 'serviceWorker' in navigator && location.protocol !== 'file:') {
+    navigator.serviceWorker.register('sw.js');
+    var ask = null, inst = $('inst');
+    var standalone = matchMedia('(display-mode: standalone)').matches || navigator.standalone;
+    addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); ask = e; inst.style.display = 'block'; });
+    if (/iphone|ipad|ipod/i.test(navigator.userAgent) && !standalone) inst.style.display = 'block';
+    inst.onclick = function () {
+      if (ask) { ask.prompt(); ask = null; inst.style.display = 'none'; }
+      else $('ios').className = 'dlg on';
+    };
+    $('iosx').onclick = function () { $('ios').className = 'dlg'; inst.style.display = 'none'; };
+    /* මුල් පිටුවේ පමණක් පෙන්වයි */
+    pg.addEventListener('load', function () { inst.style.visibility = cur === 0 ? 'visible' : 'hidden'; });
+  }
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="si">
+<head>
+<script src="../sfx.js"></script>
+
+<meta charset="utf-8">
+<link rel="stylesheet" href="common.css">
+<style>
+.cv{padding:0;background:linear-gradient(#bfe6ff,#e9f8d8)}
+.cv img{display:block;width:420px;height:467px}
+.start{margin:auto;width:250px;height:52px;border:0;border-radius:999px;cursor:pointer;font:bold 22px "Iskoola Pota","Noto Sans Sinhala",sans-serif;color:#fff;background:linear-gradient(#fb71b0,#e0457b);box-shadow:0 4px 0 #a92a5c;animation:p 1.8s ease-in-out infinite}
+.start:active{transform:translateY(3px);box-shadow:0 1px 0 #a92a5c}
+@keyframes p{50%{transform:scale(1.05)}}</style>
+</head>
+<body>
+<div class="sheet cv"><img src="../pics/cover.jpg" alt="ගණිතය 6 ශ්‍රේණිය 1 වාරය · උපාලි ජිනතිස්ස">
+<button class="start" onclick="go('toc')">පොත අරඹමු ▶</button></div><script>function go(v){parent.postMessage({g6go:v},'*')}</script>
+</body>
+</html>
